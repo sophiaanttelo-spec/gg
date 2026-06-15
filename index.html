@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Exercícios JavaScript</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f0f0;
+        }
+
+        .header {
+            background-color: #1e4b12;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 14px;
+            color: #ccc;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 15px;
+            padding: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .card h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: #000;
+        }
+
+        .card p {
+            font-size: 13px;
+            color: #333;
+            margin-bottom: 12px;
+        }
+
+        .btn-executar {
+            width: 100%;
+            padding: 10px;
+            background-color: #0d7c3f;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: background-color 0.2s;
+        }
+
+        .btn-executar:hover {
+            background-color: #1dd8a0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Lista de Exercícios JavaScript</h1>
+        <p>Clique em um exercício para executar</p>
+    </div>
+
+    <div class="container" id="listaExercicios"></div>
+
+    <script>
+        const exercicios = [
+            {
+                id: 4,
+                titulo: "Questão 04",
+                descricao: "Somatório de dois números",
+                funcao: () => {
+                    let n1 = parseFloat(prompt("Digite o primeiro número:"));
+                    let n2 = parseFloat(prompt("Digite o segundo número:"));
+                    let soma = n1 + n2;
+                    alert(`A soma entre ${n1} e ${n2} é igual a ${soma}`);
+                }
+            },
+            {
+                id: 5,
+                titulo: "Questão 05",
+                descricao: "Média de notas",
+                funcao: () => {
+                    let n1 = parseFloat(prompt("Digite a primeira nota:"));
+                    let n2 = parseFloat(prompt("Digite a segunda nota:"));
+                    let media = (n1 + n2) / 2;
+                    alert(`A média entre ${n1} e ${n2} é ${media.toFixed(2)}`);
+                }
+            },
+            {
+                id: 6,
+                titulo: "Questão 06",
+                descricao: "Antecessor e sucessor",
+                funcao: () => {
+                    let num = parseInt(prompt("Digite um número inteiro:"));
+                    alert(`Número: ${num}\nAntecessor: ${num - 1}\nSucessor: ${num + 1}`);
+                }
+            },
+            {
+                id: 7,
+                titulo: "Questão 07",
+                descricao: "Dobro e terça parte",
+                funcao: () => {
+                    let num = parseFloat(prompt("Digite um número:"));
+                    let dobro = num * 2;
+                    let terca = num / 3;
+                    alert(`Número: ${num}\nDobro: ${dobro}\nTerça parte: ${terca.toFixed(2)}`);
+                }
+            },
+            {
+                id: 8,
+                titulo: "Questão 08",
+                descricao: "Conversão de medidas",
+                funcao: () => {
+                    let metros = parseFloat(prompt("Digite a distância em metros:"));
+                    let km = metros / 1000;
+                    let hm = metros / 100;
+                    let dam = metros / 10;
+                    let dm = metros * 10;
+                    let cm = metros * 100;
+                    let mm = metros * 1000;
+                    alert(`A distância de ${metros}m corresponde a:\n${km}km\n${hm}hm\n${dam}dam\n${dm}dm\n${cm}cm\n${mm}mm`);
+                }
+            },
+            {
+                id: 9,
+                titulo: "Questão 09",
+                descricao: "Conversão para dólar",
+                funcao: () => {
+                    let reais = parseFloat(prompt("Quanto dinheiro você tem na carteira? (R$)"));
+                    let cotacao = parseFloat(prompt("Qual a cotação do dólar hoje?")) || 5.00;
+                    let dolares = reais / cotacao;
+                    alert(`Com R$${reais.toFixed(2)} você pode comprar US$${dolares.toFixed(2)}`);
+                }
+            },
+            {
+                id: 10,
+                titulo: "Questão 10",
+                descricao: "Área da parede",
+                funcao: () => {
+                    let largura = parseFloat(prompt("Largura da parede (m):"));
+                    let altura = parseFloat(prompt("Altura da parede (m):"));
+                    let area = largura * altura;
+                    let tinta = area / 2;
+                    alert(`Área da parede: ${area}m²\nTinta necessária: ${tinta} litros`);
+                }
+            },
+            {
+                id: 11,
+                titulo: "Questão 11",
+                descricao: "Delta",
+                funcao: () => {
+                    let a = parseFloat(prompt("Digite o valor de A:"));
+                    let b = parseFloat(prompt("Digite o valor de B:"));
+                    let c = parseFloat(prompt("Digite o valor de C:"));
+                    let delta = (b * b) - (4 * a * c);
+                    alert(`O valor de Delta é: ${delta}`);
+                }
+            },
+            {
+                id: 12,
+                titulo: "Questão 12",
+                descricao: "Desconto de 5%",
+                funcao: () => {
+                    let preco = parseFloat(prompt("Preço do produto:"));
+                    let desconto = preco * 0.05;
+                    let novoPreco = preco - desconto;
+                    alert(`Preço original: R$${preco.toFixed(2)}\nDesconto (5%): R$${desconto.toFixed(2)}\nPreço com desconto: R$${novoPreco.toFixed(2)}`);
+                }
+            },
+            {
+                id: 13,
+                titulo: "Questão 13",
+                descricao: "Aumento de salário",
+                funcao: () => {
+                    let salario = parseFloat(prompt("Digite o salário atual:"));
+                    let aumento = salario * 0.15;
+                    let novoSalario = salario + aumento;
+                    alert(`Salário atual: R$${salario.toFixed(2)}\nAumento (15%): R$${aumento.toFixed(2)}\nNovo salário: R$${novoSalario.toFixed(2)}`);
+                }
+            },
+            {
+                id: 14,
+                titulo: "Questão 14",
+                descricao: "Locadora",
+                funcao: () => {
+                    let dias = parseInt(prompt("Quantos dias o carro foi alugado?"));
+                    let km = parseFloat(prompt("Quantos Km foram percorridos?"));
+                    let total = (dias * 90) + (km * 0.20);
+                    alert(`Dias alugados: ${dias}\nKm percorridos: ${km}\nTotal a pagar: R$${total.toFixed(2)}`);
+                }
+            },
+            {
+                id: 15,
+                titulo: "Questão 15",
+                descricao: "Salário mensal",
+                funcao: () => {
+                    let dias = parseInt(prompt("Quantos dias trabalhou no mês?"));
+                    let horasDia = parseFloat(prompt("Quantas horas por dia?"));
+                    let valorHora = parseFloat(prompt("Valor da hora de trabalho:"));
+                    let salario = dias * horasDia * valorHora;
+                    alert(`Salário mensal: R$${salario.toFixed(2)}`);
+                }
+            },
+            {
+                id: 17,
+                titulo: "Questão 17",
+                descricao: "Multa de velocidade",
+                funcao: () => {
+                    let velocidade = parseFloat(prompt("Qual a velocidade do carro? (km/h)"));
+                    if (velocidade > 80) {
+                        let multa = (velocidade - 80) * 5;
+                        alert(`MULTADO! Velocidade: ${velocidade}km/h\nValor da multa: R$${multa.toFixed(2)}`);
+                    } else {
+                        alert(`Velocidade: ${velocidade}km/h\nDentro do limite. Dirija com segurança!`);
+                    }
+                }
+            },
+            {
+                id: 18,
+                titulo: "Questão 18",
+                descricao: "Pode votar?",
+                funcao: () => {
+                    let ano = parseInt(prompt("Ano de nascimento:"));
+                    let idade = new Date().getFullYear() - ano;
+                    if (idade >= 18) {
+                        alert(`Idade: ${idade} anos\nVOTO OBRIGATÓRIO!`);
+                    } else if (idade >= 16) {
+                        alert(`Idade: ${idade} anos\nVOTO OPCIONAL!`);
+                    } else {
+                        alert(`Idade: ${idade} anos\nNÃO PODE VOTAR!`);
+                    }
+                }
+            },
+            {
+                id: 19,
+                titulo: "Questão 19",
+                descricao: "Aproveitamento",
+                funcao: () => {
+                    let n1 = parseFloat(prompt("Primeira nota:"));
+                    let n2 = parseFloat(prompt("Segunda nota:"));
+                    let media = (n1 + n2) / 2;
+                    let conceito;
+                    if (media >= 9) conceito = "A";
+                    else if (media >= 7.5) conceito = "B";
+                    else if (media >= 6) conceito = "C";
+                    else if (media >= 4) conceito = "D";
+                    else conceito = "E";
+                    let situacao = (conceito === "A" || conceito === "B" || conceito === "C") ? "APROVADO" : "REPROVADO";
+                    alert(`Média: ${media.toFixed(1)}\nConceito: ${conceito}\nSituação: ${situacao}`);
+                }
+            },
+            {
+                id: 20,
+                titulo: "Questão 20",
+                descricao: "Par ou ímpar",
+                funcao: () => {
+                    let num = parseInt(prompt("Digite um número inteiro:"));
+                    if (num % 2 === 0) {
+                        alert(`O número ${num} é PAR!`);
+                    } else {
+                        alert(`O número ${num} é ÍMPAR!`);
+                    }
+                }
+            },
+            {
+                id: 21,
+                titulo: "Questão 21",
+                descricao: "Ano Bissexto",
+                funcao: () => {
+                    let ano = parseInt(prompt("Digite um ano:"));
+                    if ((ano % 4 === 0 && ano % 100 !== 0) || (ano % 400 === 0)) {
+                        alert(`O ano ${ano} é BISSEXTO!`);
+                    } else {
+                        alert(`O ano ${ano} NÃO é bissexto!`);
+                    }
+                }
+            },
+            {
+                id: 22,
+                titulo: "Questão 22",
+                descricao: "Alistamento Militar",
+                funcao: () => {
+                    let ano = parseInt(prompt("Ano de nascimento:"));
+                    let idade = new Date().getFullYear() - ano;
+                    if (idade === 18) {
+                        alert(`Idade: ${idade} anos\nVocê deve se alistar IMEDIATAMENTE!`);
+                    } else if (idade > 18) {
+                        let atraso = idade - 18;
+                        alert(`Idade: ${idade} anos\nVocê já deveria ter se alistado há ${atraso} ano(s)!`);
+                    } else {
+                        let falta = 18 - idade;
+                        alert(`Idade: ${idade} anos\nAinda faltam ${falta} ano(s) para o alistamento!`);
+                    }
+                }
+            },
+            {
+                id: 23,
+                titulo: "Questão 23",
+                descricao: "Promoção Dia da Mulher",
+                funcao: () => {
+                    let nome = prompt("Nome do cliente:");
+                    let sexo = prompt("Sexo (M/F):").toUpperCase();
+                    let valor = parseFloat(prompt("Valor das compras:"));
+                    let desconto = (sexo === "F") ? valor * 0.13 : valor * 0.05;
+                    let total = valor - desconto;
+                    alert(`Cliente: ${nome}\nDesconto: ${(sexo === "F" ? "13%" : "5%")}\nTotal a pagar: R$${total.toFixed(2)}`);
+                }
+            },
+            {
+                id: 24,
+                titulo: "Questão 24",
+                descricao: "Preço da Passagem",
+                funcao: () => {
+                    let distancia = parseFloat(prompt("Distância da viagem (km):"));
+                    let preco;
+                    if (distancia <= 200) {
+                        preco = distancia * 0.50;
+                    } else {
+                        preco = distancia * 0.45;
+                    }
+                    alert(`Distância: ${distancia}km\nPreço da passagem: R$${preco.toFixed(2)}`);
+                }
+            }
+        ];
+
+        function criarCards() {
+            const container = document.getElementById('listaExercicios');
+            
+            exercicios.forEach(ex => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                
+                const titulo = document.createElement('h3');
+                titulo.textContent = ex.titulo;
+                
+                const descricao = document.createElement('p');
+                descricao.textContent = ex.descricao;
+                
+                const btn = document.createElement('button');
+                btn.className = 'btn-executar';
+                btn.textContent = 'Executar';
+                btn.onclick = ex.funcao;
+                
+                card.appendChild(titulo);
+                card.appendChild(descricao);
+                card.appendChild(btn);
+                container.appendChild(card);
+            });
+        }
+
+        criarCards();
+    </script>
+
+</body>
+</html>
